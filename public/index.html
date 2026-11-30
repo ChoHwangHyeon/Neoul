@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -75,10 +76,10 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 .pl select{padding-right:24px;background-position:right 6px center;background-size:12px}
 #att .pl select{padding-right:22px;max-width:74px}
 /* 구성된 팀: 휴대폰·집행부 화면 모두 항상 N행 2열 */
-#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
 #res .card{margin:0;padding:12px}
 #res .pr{font-size:14px}
-#res .pr b{min-width:50px}
+#res .pr b{min-width:0;width:46px}
 #res .dt,#res .empty{grid-column:1/-1}
 #res:not(:empty){margin-bottom:12px}
 #hd{margin-bottom:6px}
@@ -126,7 +127,19 @@ body.adm #hd{margin-bottom:-24px}
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
  
-
+<!-- ▼ 미리보기 전용: 가짜 서버 (실제 서버 코드에 붙일 때는 이 script 블록만 삭제하세요) -->
+<script>
+(()=>{const P=['공격수','세터','좌수비','우수비'],N='민준 서준 도윤 하준 지호 우진 현우 준서 건우 시우 지훈 태양'.split(' ');
+const st={roster:N.map((name,i)=>({id:'p'+i,name,pos:[P[i%4],P[(i+1)%4],P[(i+2)%4]],kind:i>=10?'게스트':'회원'})),att:{},fix:{},teams:3,result:null};
+st.roster.forEach(p=>st.att[p.id]=true);
+const real=window.fetch.bind(window),J=(b,s)=>new Response(JSON.stringify(b),{status:s||200,headers:{'Content-Type':'application/json'}});
+window.fetch=async(u,o={})=>{u=String(u);
+if(u.startsWith('/api/login'))return J({ok:true});
+if(u.startsWith('/api/state')){if(o.method==='PUT'){Object.assign(st,JSON.parse(o.body));return J({ok:true})}return J({state:st})}
+return real(u,o)}})();
+</script>
+<!-- ▲ 미리보기 전용 끝 -->
+ 
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
 const POS=['공격수','세터','좌수비','우수비'];
@@ -235,7 +248,7 @@ function renderRes(){
   const by=Object.fromEntries(S.roster.map(p=>[p.id,p]));
   $('res').innerHTML=dateTxt(R)+R.teams.map((t,i)=>{
     const a=t.a.map(id=>by[id]||null),ids=new Set(t.a.filter(Boolean)),bench=t.m.filter(id=>!ids.has(id)&&by[id]).map(id=>by[id]);
-    return `<div class="card team" style="--tc:var(${COL[i]})"><h3>${TN[i]}팀 <span>${t.m.filter(id=>by[id]).length}명</span></h3>`+POS.map((ps,k)=>{const p=a[k],r=p?rk(p,ps):0;return `<div class="pr"><b>${ps} :</b> ${p?esc(p.name)+((R.pinned||[]).includes(p.id)?' 📌':'')+(admin?` <i>${r<4?r+'지망':'지망 외'}</i>`:'')+(p.kind==='게스트'?' <span class="bd">G</span>':''):'<span class="empty">-</span>'}</div>`}).join('')+(bench.length?`<div class="pr"><b>후보 :</b> ${bench.map(p=>esc(p.name)).join(', ')}</div>`:'')+'</div>';
+    return `<div class="card team" style="--tc:var(${COL[i]})"><h3>${TN[i]}팀 <span>${t.m.filter(id=>by[id]).length}명</span></h3>`+POS.map((ps,k)=>{const p=a[k],r=p?rk(p,ps):0;return `<div class="pr"><b>${ps}</b>: ${p?esc(p.name)+((R.pinned||[]).includes(p.id)?' 📌':'')+(admin?` <i>${r<4?r+'지망':'지망 외'}</i>`:'')+(p.kind==='게스트'?' <span class="bd">G</span>':''):'<span class="empty">-</span>'}</div>`}).join('')+`<div class="pr"><b>후보</b>: ${bench.length?bench.map(p=>esc(p.name)).join(', '):'<span class="empty">-</span>'}</div>`+'</div>';
   }).join('');
 }
 $('t0').onclick=()=>{S.tab=0;render()};
