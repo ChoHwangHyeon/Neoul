@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -126,6 +125,7 @@ body.adm #hd{margin-bottom:-24px}
 <div id="dlg" hidden><div class="dbox"><p id="dmsg"></p><div class="row"><button id="dno" style="flex:1">취소</button><button id="dyes" class="del" style="flex:1">삭제</button></div></div></div>
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
+
  
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
@@ -228,7 +228,7 @@ function split(){
   S.result={teams:bestT.map(t=>({a:t.r.a.map(p=>p?p.id:null),m:t.m.map(p=>p.id)})),pinned:fixed.map(p=>p.id),at:Date.now()};
   save();renderRes();
 }
-const dateTxt=R=>{if(!R.at)return '';const d=new Date(R.at);return '<div class="dt" style="font-size:14px;font-weight:600;margin:0 0 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg>'+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' ('+'일월화수목금토'[d.getDay()]+')</div>'};
+const dateTxt=R=>{if(!R.at)return '';const d=new Date(R.at);return '<div class="dt" style="font-size:14px;font-weight:600;margin:6px 0 8px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg>'+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' ('+'일월화수목금토'[d.getDay()]+')</div>'};
 function renderRes(){
   const R=S.result;$('re').hidden=!R;$('go').textContent=R?'다시 섞기':'팀 나누기';
   if(!R){$('res').innerHTML=admin?'':'<div class="empty">아직 나눠진 팀이 없어요</div>';return}
