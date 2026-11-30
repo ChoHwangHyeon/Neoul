@@ -177,13 +177,17 @@ function saveP(){
 }
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function rk(p,pos){const i=p.pos.indexOf(pos);return i<0?4:i+1}
+const wt=r=>r===1?0:1000+10*(r-1);
 function bestAssign(m){
-  let best={cost:1e9};const cur=[];
+  let best={cost:1e12};const cur=[];
   (function rec(i,used,c){
     if(c>=best.cost)return;
-    if(i==4){best={cost:c,a:cur.slice()};return}
-    m.forEach((p,k)=>{if(used.has(k))return;used.add(k);cur[i]=p;rec(i+1,used,c+rk(p,POS[i])+(p.kind==='게스트'?30:0));used.delete(k)});
-    cur[i]=null;rec(i+1,used,c+100);
+    if(i==4){
+      let pc=0;
+      cur.forEach((p,j)=>{if(p&&rk(p,POS[j])==2&&!cur.some((q,k)=>q&&q!==p&&q.pos[0]===p.pos[0]&&q.pos[1]===p.pos[1]&&POS[k]===p.pos[0]))pc+=5});
+      if(c+pc<best.cost)best={cost:c+pc,a:cur.slice()};return}
+    m.forEach((p,k)=>{if(used.has(k))return;used.add(k);cur[i]=p;rec(i+1,used,c+wt(rk(p,POS[i]))+(p.kind==='게스트'?100000:0));used.delete(k)});
+    cur[i]=null;rec(i+1,used,c+1000000);
   })(0,new Set(),0);
   return best;
 }
@@ -192,13 +196,25 @@ function split(){
   const isF=p=>S.fix[p.id]>=0&&S.fix[p.id]<n;
   const fixed=att.filter(isF),free=att.filter(p=>!isF(p));
   const lack=att.length<n*POS.length;let bestT=null,bestC=1e9;
-  for(let it=0;it<300;it++){
+  const memo=new Map(),ev=m=>{const k=m.map(p=>p.id).sort().join('|');let r=memo.get(k);if(!r){r=bestAssign(m);memo.set(k,r)}return r};
+  for(let it=0;it<30;it++){
     const T=Array.from({length:n},()=>({m:[]}));
     fixed.forEach(p=>T[S.fix[p.id]].m.push(p));
     const fc=T.map(t=>t.m.length);
     if(lack){const q=shuf(free);T.map((t,i)=>i).sort((a,b)=>fc[b]-fc[a]||a-b).forEach(i=>{while(T[i].m.length<POS.length&&q.length)T[i].m.push(q.shift())})}
     else shuf(free).forEach(p=>{let c=T.map((t,i)=>i).filter(i=>fc[i]<POS.length);if(!c.length)c=T.map((t,i)=>i);const w=shuf(c).sort((a,b)=>T[a].m.length-T[b].m.length)[0];T[w].m.push(p)});
-    let c=0;T.forEach(t=>{t.r=bestAssign(t.m);c+=t.r.cost});
+    T.forEach(t=>{t.r=ev(t.m)});
+    const improve=()=>{
+      for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)
+        for(let i=0;i<T[a].m.length;i++){const x=T[a].m[i];if(isF(x))continue;
+          for(let j=0;j<T[b].m.length;j++){const y=T[b].m[j];if(isF(y))continue;
+            const ma=T[a].m.slice(),mb=T[b].m.slice();ma[i]=y;mb[j]=x;
+            const ra=ev(ma),rb=ev(mb);
+            if(ra.cost+rb.cost<T[a].r.cost+T[b].r.cost){T[a].m=ma;T[b].m=mb;T[a].r=ra;T[b].r=rb;return true}
+          }}
+      return false};
+    for(let g=0;g<300&&improve();g++);
+    let c=0;T.forEach(t=>{c+=t.r.cost});
     if(c<bestC){bestC=c;bestT=T}
   }
   S.result={teams:bestT.map(t=>({a:t.r.a.map(p=>p?p.id:null),m:t.m.map(p=>p.id)})),pinned:fixed.map(p=>p.id),at:Date.now()};
