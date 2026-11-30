@@ -1,3 +1,5 @@
+nuleul.html278줄
+전체 복사
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -126,7 +128,7 @@ body.adm #hd{margin-bottom:-24px}
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
  
- 
+
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
 const POS=['공격수','세터','좌수비','우수비'];
@@ -159,7 +161,7 @@ function render(){
     // 1·2·3지망 표시: 필요하면 아래 줄의 주석(//)을 풀고, 그 아래의 const sub='' 줄을 지우세요
     // const sub=`<small>${esc(posTxt(p))}</small>`;
     const sub='';
-    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}</b>${sub}</div><select class="ao" data-f="${p.id}">${o}</select></div>`};
+    return `<div class="pl"><div class="n"><b>${esc(p.name)}</b>${sub}</div><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><select class="ao" data-f="${p.id}">${o}</select></div>`};
   $('att').innerHTML=S.roster.length?POS.concat(['기타','게스트']).map(ps=>{const g=S.roster.filter(p=>ps==='게스트'?p.kind==='게스트':p.kind!=='게스트'&&(ps==='기타'?!POS.includes(p.pos[0]):p.pos[0]===ps));if(!g.length)return '';const n=g.filter(p=>S.att[p.id]).length;return `<div class="grp"><div class="gh">${ps} <small>${n}/${g.length}</small></div><div class="gg">${g.map(row).join('')}</div></div>`}).join(''):'<div class="empty">등록된 선수가 없어요.<br>‘선수 등록’ 탭에서 먼저 추가해 주세요.</div>';
   $('rc').textContent='('+S.roster.filter(p=>p.kind!=='게스트').length+'명)';
   const rrow=p=>`<div class="pl"><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc(posTxt(p))}</small></div><button class="ao" data-e="${p.id}">수정</button><button class="del ao" data-d="${p.id}">삭제</button></div>`;
