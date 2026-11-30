@@ -80,19 +80,21 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 #res .pr{font-size:14px}
 #res .pr b{min-width:50px}
 #res .dt,#res .empty{grid-column:1/-1}
-#res:not(:empty){margin-bottom:24px}
+#res:not(:empty){margin-bottom:12px}
+#hd{margin-bottom:6px}
+body.adm #hd{margin-bottom:-24px}
 .f .seg{width:max-content}.f .seg button{flex:0 0 auto;padding:5px 28px;font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<h1>⚽ 너울</h1>
+<h1>너 울</h1>
 <div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button id="lock" style="padding:6px 12px;font-size:13px">집행부 로그인</button></div>
 <div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 등록</button></div>
  
 <section id="p0">
 <div class="card">
-<div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">오늘 참석 <span id="cnt"></span></h2>
+<div class="row" id="hd" style="justify-content:space-between;align-items:flex-start"><h2 style="margin:0">오늘 참석 <span id="cnt"></span></h2>
 <div class="ao" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="row" style="gap:6px"><button id="all" style="padding:6px 10px;font-size:13px">전체 선택</button><button id="none" style="padding:6px 10px;font-size:13px">전체 해제</button></div><button id="unfix" style="padding:6px 10px;font-size:13px">고정팀 초기화</button></div></div>
 <div id="att"></div>
 <p class="hint ao">팀 칸에서 팀을 고르면 그 선수는 해당 팀에 고정되고, 나머지만 섞여요.</p>
@@ -125,7 +127,6 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 <div id="dlg" hidden><div class="dbox"><p id="dmsg"></p><div class="row"><button id="dno" style="flex:1">취소</button><button id="dyes" class="del" style="flex:1">삭제</button></div></div></div>
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
- 
  
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
