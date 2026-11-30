@@ -126,18 +126,6 @@ body.adm #hd{margin-bottom:-24px}
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
  
-<!-- ▼ 미리보기 전용: 가짜 서버 (실제 서버 코드에 붙일 때는 이 script 블록만 삭제하세요) -->
-<script>
-(()=>{const P=['공격수','세ㅤ터','좌수비','우수비'],N='민준 서준 도윤 하준 지호 우진 현우 준서 건우 시우 지훈 태양'.split(' ');
-const st={roster:N.map((name,i)=>({id:'p'+i,name,pos:[P[i%4],P[(i+1)%4],P[(i+2)%4]],kind:i>=10?'게스트':'회원'})),att:{},fix:{},teams:3,result:null};
-st.roster.forEach(p=>st.att[p.id]=true);
-const real=window.fetch.bind(window),J=(b,s)=>new Response(JSON.stringify(b),{status:s||200,headers:{'Content-Type':'application/json'}});
-window.fetch=async(u,o={})=>{u=String(u);
-if(u.startsWith('/api/login'))return J({ok:true});
-if(u.startsWith('/api/state')){if(o.method==='PUT'){Object.assign(st,JSON.parse(o.body));return J({ok:true})}return J({state:st})}
-return real(u,o)}})();
-</script>
-<!-- ▲ 미리보기 전용 끝 -->
  
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
