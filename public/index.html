@@ -130,7 +130,7 @@ body.adm #hd{margin-bottom:-24px}
  
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
-const POS=['공격수','세ㅤ터','좌수비','우수비'];
+const POS=['공ㅤ격','세ㅤ터','좌수비','우수비'];
 let S={roster:[],att:{},fix:{},teams:2,tab:0,result:null},edit=null,kind='회원',pd=null,pa=null,admin=false,pw='',st=null;
 const $=id=>document.getElementById(id);
 async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d.state){const{roster=[],att={},fix={},teams=2,result=null}=d.state;Object.assign(S,{roster,att,fix,teams,result})}render()}catch(e){}}
