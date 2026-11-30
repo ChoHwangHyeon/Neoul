@@ -95,7 +95,7 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 <div class="step" style="margin-bottom:10px"><span>팀 수</span><button id="tm">−</button><b id="tc">2</b><button id="tp">＋</button></div>
 
 </div>
-<div class="row ao" id="gorow"><button class="pri big" id="go">팀 나누기</button><button class="big" id="re" hidden>🔀 다시 섞기</button></div>
+<div class="row ao" id="gorow"><button class="pri big" id="go">팀 나누기</button><button class="big" id="re" hidden>초기화</button></div>
 <div id="res" style="margin-top:14px"></div>
 </section>
 
@@ -122,7 +122,7 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
 const POS=['공격수','세터','좌수비','우수비'];
-let S={roster:[],att:{},fix:{},teams:2,tab:0,result:null},edit=null,kind='회원',pd=null,admin=false,pw='',st=null;
+let S={roster:[],att:{},fix:{},teams:2,tab:0,result:null},edit=null,kind='회원',pd=null,pa=null,admin=false,pw='',st=null;
 const $=id=>document.getElementById(id);
 async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d.state){const{roster=[],att={},fix={},teams=2,result=null}=d.state;Object.assign(S,{roster,att,fix,teams,result})}render()}catch(e){}}
 function save(){if(!admin)return;clearTimeout(st);st=setTimeout(push,300)}
@@ -196,14 +196,15 @@ function split(){
     let c=0;T.forEach(t=>{t.r=bestAssign(t.m);c+=t.r.cost});
     if(c<bestC){bestC=c;bestT=T}
   }
-  S.result={teams:bestT.map(t=>({a:t.r.a.map(p=>p?p.id:null),m:t.m.map(p=>p.id)})),pinned:fixed.map(p=>p.id)};
+  S.result={teams:bestT.map(t=>({a:t.r.a.map(p=>p?p.id:null),m:t.m.map(p=>p.id)})),pinned:fixed.map(p=>p.id),at:Date.now()};
   save();renderRes();
 }
+const dateTxt=R=>{if(!R.at)return '';const d=new Date(R.at);return '<div style="font-size:14px;font-weight:600;margin:0 0 8px">📅 '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' ('+'일월화수목금토'[d.getDay()]+')</div>'};
 function renderRes(){
-  const R=S.result;$('re').hidden=!R;
+  const R=S.result;$('re').hidden=!R;$('go').textContent=R?'다시 섞기':'팀 나누기';
   if(!R){$('res').innerHTML=admin?'':'<div class="empty">아직 나눠진 팀이 없어요</div>';return}
   const by=Object.fromEntries(S.roster.map(p=>[p.id,p]));
-  $('res').innerHTML=R.teams.map((t,i)=>{
+  $('res').innerHTML=dateTxt(R)+R.teams.map((t,i)=>{
     const a=t.a.map(id=>by[id]||null),ids=new Set(t.a.filter(Boolean)),bench=t.m.filter(id=>!ids.has(id)&&by[id]).map(id=>by[id]);
     return `<div class="card team" style="--tc:var(${COL[i]})"><h3>${TN[i]}팀 <span>${t.m.filter(id=>by[id]).length}명</span></h3>`+POS.map((ps,k)=>{const p=a[k],r=p?rk(p,ps):0;return `<div class="pr"><b>${ps} :</b> ${p?esc(p.name)+(p.kind==='게스트'?' <span class="bd">게스트</span>':'')+((R.pinned||[]).includes(p.id)?' 📌':'')+` <i>${r<4?r+'지망':'지망 외'}</i>`:'<span class="empty">-</span>'}</div>`}).join('')+(bench.length?`<div class="pr"><b>후보 :</b> ${bench.map(p=>esc(p.name)).join(', ')}</div>`:'')+'</div>';
   }).join('');
@@ -216,15 +217,15 @@ $('none').onclick=()=>{S.att={};save();render()};
 $('tm').onclick=()=>{S.teams=Math.max(2,S.teams-1);for(const k in S.fix)if(S.fix[k]>=S.teams)S.fix[k]=-1;save();render()};
 $('tp').onclick=()=>{S.teams=Math.min(10,S.teams+1);save();render()};
 
-$('dno').onclick=()=>{pd=null;$('dlg').hidden=true};
-$('dyes').onclick=()=>{if(pd){S.roster=S.roster.filter(x=>x.id!=pd);delete S.att[pd];delete S.fix[pd];save();render()}pd=null;$('dlg').hidden=true};
+$('dno').onclick=()=>{pd=null;pa=null;$('dlg').hidden=true};
+$('dyes').onclick=()=>{if(pa){pa();pa=null}else if(pd){S.roster=S.roster.filter(x=>x.id!=pd);delete S.att[pd];delete S.fix[pd];save();render()}pd=null;$('dlg').hidden=true};
 $('dlg').onclick=e=>{if(e.target===$('dlg'))($('dno').hidden?$('dyes'):$('dno')).click()};
-$('re').onclick=()=>split();$('go').onclick=()=>{const n=S.roster.filter(p=>S.att[p.id]).length;if(n<S.teams){notify('참석자가 팀 수보다 적어요');return}split();$('res').scrollIntoView({behavior:'smooth'})};
+$('re').onclick=()=>{pd=null;pa=()=>{S.result=null;save();renderRes()};$('dmsg').textContent='구성된 팀을 초기화할까요?';$('dno').hidden=false;$('dyes').textContent='초기화';$('dyes').className='del';$('dlg').hidden=false};$('go').onclick=()=>{const n=S.roster.filter(p=>S.att[p.id]).length;if(n<S.teams){notify('참석자가 팀 수보다 적어요');return}split();$('res').scrollIntoView({behavior:'smooth'})};
 $('att').onchange=e=>{const t=e.target.dataset;if(t.a)S.att[t.a]=e.target.checked;if(t.f)S.fix[t.f]=+e.target.value;save();if(t.a)render()};
 $('roster').onclick=$('groster').onclick=e=>{const t=e.target.dataset;
   if(t.d){const p=S.roster.find(x=>x.id==t.d);pd=t.d;$('dmsg').textContent=p.name+' 회원을 삭제하시겠습니까?';$('dno').hidden=false;$('dyes').textContent='삭제';$('dyes').className='del';$('dlg').hidden=false}
   if(t.e){const p=S.roster.find(x=>x.id==t.e);edit=p.id;$('nm').value=p.name;setKind(p.kind||'회원');[0,1,2].forEach(i=>$('p_'+i).value=p.pos[i]||'');syncSel();$('ftitle').textContent='선수 수정';$('save').textContent='저장';$('cancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}};
-function notify(msg){pd=null;$('dmsg').textContent=msg;$('dno').hidden=true;$('dyes').textContent='확인';$('dyes').className='pri';$('dlg').hidden=false}
+function notify(msg){pd=null;pa=null;$('dmsg').textContent=msg;$('dno').hidden=true;$('dyes').textContent='확인';$('dyes').className='pri';$('dlg').hidden=false}
 function setKind(k){kind=k;$('k0').classList.toggle('on',k==='회원');$('k1').classList.toggle('on',k==='게스트')}
 function syncSel(){const v=[0,1,2].map(i=>$('p_'+i).value);[0,1,2].forEach(i=>[...$('p_'+i).options].forEach(o=>{o.disabled=!!o.value&&v.some((x,j)=>j!=i&&x===o.value)}))}
 $('k0').onclick=()=>setKind('회원');$('k1').onclick=()=>setKind('게스트');
