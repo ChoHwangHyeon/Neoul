@@ -78,7 +78,7 @@ body:not(.adm) .ao{display:none!important}
 <main>
 <h1>⚽ 너울</h1>
 <div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button id="lock" style="padding:6px 12px;font-size:13px">🔒 집행부 로그인</button></div>
-<div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 등록</button></div>
+<div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 관리</button></div>
 
 <section id="p0">
 <div class="card">
@@ -138,7 +138,7 @@ function render(){
   $('p0').hidden=S.tab!=0;$('p1').hidden=S.tab!=1;
   $('t0').classList.toggle('on',S.tab==0);$('t1').classList.toggle('on',S.tab==1);
   $('tc').textContent=S.teams;
-  document.body.classList.toggle('adm',admin);$('t1').textContent=admin?'선수 등록':'선수 명단';$('lock').textContent=admin?'🔓 집행부 모드 (로그아웃)':'🔒 집행부 로그인';
+  document.body.classList.toggle('adm',admin);$('t1').textContent=admin?'선수 등록':'선수 명단';$('lock').textContent=admin?'집행부 로그아웃':'🔒 집행부 로그인';
   renderRes();
   const n=S.roster.filter(p=>S.att[p.id]).length;
   $('cnt').textContent='('+n+'/'+S.roster.length+'명)';
