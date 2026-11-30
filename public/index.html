@@ -57,7 +57,7 @@ button.big{width:100%;padding:14px;font-size:17px}
 .empty{color:var(--mu);font-size:14px;text-align:center;padding:8px}
 .f{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;margin-bottom:8px}
 #p0{display:flex;flex-direction:column}#p0[hidden]{display:none}
-#p0>:nth-child(1){order:3}#p0>:nth-child(2){order:1}#p0>:nth-child(3){order:2}#p0>:nth-child(4){order:2}#gorow .big{width:auto}#go{flex:1}
+#p0>:nth-child(1){order:3}#p0>:nth-child(2){order:1}#p0>:nth-child(3){order:2}#p0>:nth-child(4){order:2}#gorow{margin-left:auto}#gorow button{padding:9px 12px;font-size:14px}
 .gg{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
 .gh{font-weight:700;font-size:14px;margin:12px 0 2px;color:var(--ac)}.gh small{color:var(--mu);font-weight:400}
 .bd{font-size:10px;background:var(--bd);color:var(--ac);border-radius:6px;padding:1px 5px;margin-left:3px;font-weight:600}
@@ -100,11 +100,10 @@ body.adm #hd{margin-bottom:-24px}
 </div>
 <div class="card ao">
 <h2>설정</h2>
-<div class="step" style="margin-bottom:10px"><span>팀 수</span><button id="tm">−</button><b id="tc">2</b><button id="tp">＋</button></div>
+<div class="row" style="justify-content:space-between;flex-wrap:wrap;row-gap:10px"><div class="step"><span>팀 수</span><button id="tm">−</button><b id="tc">2</b><button id="tp">＋</button></div><div class="row" id="gorow"><button id="re" hidden>초기화</button><button class="pri" id="go">팀 나누기</button></div></div>
  
 </div>
-<div class="row ao" id="gorow"><button class="pri big" id="go">팀 나누기</button><button class="big" id="re" hidden>초기화</button></div>
-<div id="res" style="margin-top:14px"></div>
+<div id="res"></div>
 </section>
  
 <section id="p1" hidden>
@@ -126,7 +125,19 @@ body.adm #hd{margin-bottom:-24px}
 <div id="dlg" hidden><div class="dbox"><p id="dmsg"></p><div class="row"><button id="dno" style="flex:1">취소</button><button id="dyes" class="del" style="flex:1">삭제</button></div></div></div>
  
 <div id="lg" hidden><div class="dbox"><p>집행부 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
-
+ 
+<!-- ▼ 미리보기 전용: 가짜 서버 (실제 서버 코드에 붙일 때는 이 script 블록만 삭제하세요) -->
+<script>
+(()=>{const P=['공격수','세ㅤ터','좌수비','우수비'],N='민준 서준 도윤 하준 지호 우진 현우 준서 건우 시우 지훈 태양'.split(' ');
+const st={roster:N.map((name,i)=>({id:'p'+i,name,pos:[P[i%4],P[(i+1)%4],P[(i+2)%4]],kind:i>=10?'게스트':'회원'})),att:{},fix:{},teams:3,result:null};
+st.roster.forEach(p=>st.att[p.id]=true);
+const real=window.fetch.bind(window),J=(b,s)=>new Response(JSON.stringify(b),{status:s||200,headers:{'Content-Type':'application/json'}});
+window.fetch=async(u,o={})=>{u=String(u);
+if(u.startsWith('/api/login'))return J({ok:true});
+if(u.startsWith('/api/state')){if(o.method==='PUT'){Object.assign(st,JSON.parse(o.body));return J({ok:true})}return J({state:st})}
+return real(u,o)}})();
+</script>
+<!-- ▲ 미리보기 전용 끝 -->
  
 <script>
 const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
@@ -160,7 +171,7 @@ function render(){
     // 1·2·3지망 표시: 필요하면 아래 줄의 주석(//)을 풀고, 그 아래의 const sub='' 줄을 지우세요
     // const sub=`<small>${esc(posTxt(p))}</small>`;
     const sub='';
-    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b>${sub}</div><select class="ao" data-f="${p.id}">${o}</select></div>`};
+    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}</b>${sub}</div><select class="ao" data-f="${p.id}">${o}</select></div>`};
   $('att').innerHTML=S.roster.length?POS.concat(['기타','게스트']).map(ps=>{const g=S.roster.filter(p=>ps==='게스트'?p.kind==='게스트':p.kind!=='게스트'&&(ps==='기타'?!POS.includes(p.pos[0]):p.pos[0]===ps));if(!g.length)return '';const n=g.filter(p=>S.att[p.id]).length;return `<div class="grp"><div class="gh">${ps} <small>${n}/${g.length}</small></div><div class="gg">${g.map(row).join('')}</div></div>`}).join(''):'<div class="empty">등록된 선수가 없어요.<br>‘선수 등록’ 탭에서 먼저 추가해 주세요.</div>';
   $('rc').textContent='('+S.roster.filter(p=>p.kind!=='게스트').length+'명)';
   const rrow=p=>`<div class="pl"><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc(posTxt(p))}</small></div><button class="ao" data-e="${p.id}">수정</button><button class="del ao" data-d="${p.id}">삭제</button></div>`;
