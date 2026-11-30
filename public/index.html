@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>너울</title>
+<style>
+:root{--bg:#f3f9fe;--card:#fff;--tx:#14232f;--mu:#5f7487;--ac:#2f9be8;--acx:#fff;--bd:#d5e7f6;--a:#e5484d;--b:#2f6fed;--c:#e8a317;--d:#8e4ec6;--e:#16a6a0;--f:#e56b9a;--g:#7a8a1f;--h:#e0702a;--i:#5b6b7c;--j:#8b5e3c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#15232f;--tx:#eaf4fc;--mu:#8fa6b8;--ac:#5bb6f2;--acx:#06202f;--bd:#233646}}
+:root[data-theme="dark"]{--bg:#0e1a24;--card:#15232f;--tx:#eaf4fc;--mu:#8fa6b8;--ac:#5bb6f2;--acx:#06202f;--bd:#233646}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:4px 0 12px;color:#fff}.lg{filter:brightness(0) invert(1)}
+
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:14px;color:var(--mu);margin:0 0 10px;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--tx)}
+input.tx,select{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;min-width:0}
+input.tx{flex:1}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--bd);cursor:pointer}
+button.pri{background:var(--ac);color:var(--acx);font-weight:700}
+button.big{width:100%;padding:14px;font-size:17px}
+.hint{font-size:12px;color:var(--mu);margin:8px 0 0}
+.tabs{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+.tabs button{flex:1;border-radius:0;background:none;padding:12px;font-weight:600;color:var(--mu)}
+.tabs button.on{background:var(--ac);color:var(--acx)}
+.pl{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd)}
+.pl:first-of-type{border-top:0}
+.pl .n{flex:1;min-width:0}
+.pl .n b{display:block}
+.pl .n small{color:var(--mu);font-size:12px}
+.pl select{padding:6px;font-size:13px}
+.pl input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}
+.x{background:none;color:var(--mu);padding:6px 8px}
+.x.conf{background:#e5484d;color:#fff;font-weight:700}
+.del{background:#e5484d;color:#fff;font-weight:700}
+.sec{display:grid;grid-template-columns:62px 1fr;gap:8px;border-top:1px solid var(--bd);padding:2px 0}.sec:first-child{border-top:0}
+.sl{font-weight:700;font-size:14px;color:var(--ac);padding-top:14px}.sl small{display:block;color:var(--mu);font-weight:400;font-size:11px}
+.sb .pl button{padding:7px 10px;font-size:13px}
+#dlg,#lg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}#dlg[hidden],#lg[hidden]{display:none}
+.dbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;width:100%;max-width:320px}.dbox p{margin:0 0 16px;font-size:16px;text-align:center;font-weight:600}
+.seg{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border-radius:0;background:var(--bg)}
+.seg button.on{background:var(--ac);color:var(--acx);font-weight:700}
+.step{display:flex;align-items:center;gap:12px}
+.step b{min-width:24px;text-align:center;font-size:18px}
+.team{border-left:6px solid var(--tc)}
+.team h3{margin:0 0 6px;font-size:16px}
+.team span{font-size:12px;color:var(--mu);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:5px 11px;font-size:15px}
+.chip i{font-style:normal;font-size:11px;color:var(--mu)}
+.empty{color:var(--mu);font-size:14px;text-align:center;padding:8px}
+.f{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+#p0{display:flex;flex-direction:column}#p0[hidden]{display:none}
+#p0>:nth-child(1){order:3}#p0>:nth-child(2){order:1}#p0>:nth-child(3){order:2}#p0>:nth-child(4){order:2}#gorow .big{width:auto}#go{flex:1}
+.gg{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.gh{font-weight:700;font-size:14px;margin:12px 0 2px;color:var(--ac)}.gh small{color:var(--mu);font-weight:400}
+.bd{font-size:10px;background:var(--bd);color:var(--ac);border-radius:6px;padding:1px 5px;margin-left:3px;font-weight:600}
+#att .pl{gap:6px;padding:8px 0;border-top:0;border-bottom:1px solid var(--bd)}
+#att .pl select{padding:4px;font-size:12px;max-width:66px}
+#att .pl input[type=checkbox]{flex:0 0 auto;width:20px;height:20px}
+#att .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#att .n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#att .empty{grid-column:1/-1}
+.pr{padding:5px 0;font-size:16px}.pr b{display:inline-block;min-width:62px}.pr i{font-style:normal;font-size:11px;color:var(--mu)}
+.f label{font-size:13px;color:var(--mu)}
+.f select{width:100%}
+body:not(.adm) .ao{display:none!important}
+.f .seg{width:max-content}.f .seg button{flex:0 0 auto;padding:5px 28px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1><span class="lg">⚽</span> 너울</h1>
+<div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button id="lock" style="padding:6px 12px;font-size:13px">🔒 총무 로그인</button></div>
+<div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 등록</button></div>
+
+<section id="p0">
+<div class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">오늘 참석 <span id="cnt"></span></h2>
+<div class="row ao" style="gap:6px"><button id="all" style="padding:6px 10px;font-size:13px">전체 선택</button><button id="none" style="padding:6px 10px;font-size:13px">전체 해제</button></div></div>
+<div id="att"></div>
+<p class="hint ao">팀 칸에서 팀을 고르면 그 선수는 해당 팀에 고정되고, 나머지만 섞여요.</p>
+</div>
+<div class="card ao">
+<h2>설정</h2>
+<div class="step" style="margin-bottom:10px"><span>팀 수</span><button id="tm">−</button><b id="tc">2</b><button id="tp">＋</button></div>
+
+</div>
+<div class="row ao" id="gorow"><button class="pri big" id="go">팀 나누기</button><button class="big" id="re" hidden>🔀 다시 섞기</button></div>
+<div id="res" style="margin-top:14px"></div>
+</section>
+
+<section id="p1" hidden>
+<div class="card ao">
+<h2 id="ftitle">새 선수 등록</h2>
+<div class="f"><label>이름</label><input class="tx" id="nm" placeholder="이름"></div>
+
+<div class="f"><label>1지망</label><select id="p_0"></select></div>
+<div class="f"><label>2지망</label><select id="p_1"></select></div>
+<div class="f"><label>3지망</label><select id="p_2"></select></div>
+<div class="f"><label>구분</label><div class="seg"><button id="k0" class="on">회원</button><button id="k1">게스트</button></div></div>
+<div class="row" style="margin-top:18px"><button class="pri" id="save" style="flex:1">등록</button><button id="cancel" hidden>취소</button></div>
+
+</div>
+<div class="card"><h2>등록된 회원 <span id="rc"></span></h2><div id="roster"></div></div>
+<div class="card"><h2>등록된 게스트 <span id="gc"></span></h2><div id="groster"></div></div>
+</section>
+</main>
+<div id="dlg" hidden><div class="dbox"><p id="dmsg"></p><div class="row"><button id="dno" style="flex:1">취소</button><button id="dyes" class="del" style="flex:1">삭제</button></div></div></div>
+
+<div id="lg" hidden><div class="dbox"><p>총무 비밀번호</p><input class="tx" id="pw" type="password" autocomplete="current-password" style="width:100%;margin-bottom:12px"><div class="row"><button id="lno" style="flex:1">취소</button><button id="lyes" class="pri" style="flex:1">로그인</button></div></div></div>
+
+<script>
+const COL=['--a','--b','--c','--d','--e','--f','--g','--h','--i','--j'],TN=['A','B','C','D','E','F','G','H','I','J'],LV={1:'하',2:'중',3:'상'};
+const POS=['공격수','세터','좌수비','우수비'];
+let S={roster:[],att:{},fix:{},teams:2,tab:0,result:null},edit=null,kind='회원',pd=null,admin=false,pw='',st=null;
+const $=id=>document.getElementById(id);
+async function load(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d.state){const{roster=[],att={},fix={},teams=2,result=null}=d.state;Object.assign(S,{roster,att,fix,teams,result})}render()}catch(e){}}
+function save(){if(!admin)return;clearTimeout(st);st=setTimeout(push,300)}
+async function push(){try{const{roster,att,fix,teams,result}=S;const r=await fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json','x-admin-password':pw},body:JSON.stringify({roster,att,fix,teams,result})});if(r.status===401){logout();notify('로그인이 만료됐어요. 다시 로그인해 주세요')}else if(!r.ok)notify('저장에 실패했어요')}catch(e){notify('저장에 실패했어요. 인터넷 연결을 확인해 주세요')}}
+async function login(x){try{const r=await fetch('/api/login',{method:'POST',headers:{'x-admin-password':x}});return r.ok}catch(e){return false}}
+function logout(){admin=false;pw='';try{localStorage.removeItem('nuleul_pw')}catch(e){}render()}
+async function init(){try{pw=localStorage.getItem('nuleul_pw')||''}catch(e){}if(pw&&await login(pw))admin=true;else pw='';await load();render();const poll=()=>{if(!admin&&!document.hidden)load()};setInterval(poll,15000);document.addEventListener('visibilitychange',poll)}
+$('lock').onclick=()=>{if(admin){logout();return}$('pw').value='';$('lg').hidden=false;$('pw').focus()};
+$('lno').onclick=()=>{$('lg').hidden=true};
+$('lyes').onclick=async()=>{const x=$('pw').value;if(!x)return;$('lg').hidden=true;if(await login(x)){admin=true;pw=x;try{localStorage.setItem('nuleul_pw',x)}catch(e){}await load();render()}else notify('비밀번호가 맞지 않아요')};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('lyes').click()};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const posTxt=p=>p.pos.filter(Boolean).map((x,i)=>(i+1)+' '+x).join(' · ');
+function initSel(){[0,1,2].forEach(i=>{$('p_'+i).innerHTML='<option value="">선택하세요</option>'+POS.map(p=>`<option>${p}</option>`).join('')})}
+function render(){
+  $('p0').hidden=S.tab!=0;$('p1').hidden=S.tab!=1;
+  $('t0').classList.toggle('on',S.tab==0);$('t1').classList.toggle('on',S.tab==1);
+  $('tc').textContent=S.teams;
+  document.body.classList.toggle('adm',admin);$('t1').textContent=admin?'선수 등록':'선수 명단';$('lock').textContent=admin?'🔓 총무 모드 (로그아웃)':'🔒 총무 로그인';
+  renderRes();
+  const n=S.roster.filter(p=>S.att[p.id]).length;
+  $('cnt').textContent='('+n+'/'+S.roster.length+'명)';
+  const row=p=>{
+    let o='<option value="-1">자동</option>';
+    for(let t=0;t<S.teams;t++)o+=`<option value="${t}" ${S.fix[p.id]==t?'selected':''}>${TN[t]}팀</option>`;
+    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc((p.kind==='게스트'?p.pos:p.pos.slice(1)).join(' · '))}</small></div><select class="ao" data-f="${p.id}">${o}</select></div>`};
+  $('att').innerHTML=S.roster.length?POS.concat(['기타','게스트']).map(ps=>{const g=S.roster.filter(p=>ps==='게스트'?p.kind==='게스트':p.kind!=='게스트'&&(ps==='기타'?!POS.includes(p.pos[0]):p.pos[0]===ps));if(!g.length)return '';const n=g.filter(p=>S.att[p.id]).length;return `<div class="grp"><div class="gh">${ps} <small>${n}/${g.length}</small></div><div class="gg">${g.map(row).join('')}</div></div>`}).join(''):'<div class="empty">등록된 선수가 없어요.<br>‘선수 등록’ 탭에서 먼저 추가해 주세요.</div>';
+  $('rc').textContent='('+S.roster.filter(p=>p.kind!=='게스트').length+'명)';
+  const rrow=p=>`<div class="pl"><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc(posTxt(p))}</small></div><button class="ao" data-e="${p.id}">수정</button><button class="del ao" data-d="${p.id}">삭제</button></div>`;
+  const ord=p=>{const i=POS.indexOf(p.pos[0]);return i<0?99:i},sortP=(a,b)=>ord(a)-ord(b)||a.name.localeCompare(b.name,'ko');
+  const grp=list=>POS.concat(['기타']).map(ps=>{const g=list.filter(p=>ps==='기타'?!POS.includes(p.pos[0]):p.pos[0]===ps);return g.length?`<div class="sec"><div class="sl">${ps}<small>${g.length}명</small></div><div class="sb">${g.map(rrow).join('')}</div></div>`:''}).join('');
+  const mem=S.roster.filter(p=>p.kind!=='게스트').sort(sortP),gst=S.roster.filter(p=>p.kind==='게스트').sort(sortP);
+  $('roster').innerHTML=mem.length?grp(mem):'<div class="empty">아직 없어요</div>';
+  $('groster').innerHTML=gst.length?grp(gst):'<div class="empty">아직 없어요</div>';
+  $('gc').textContent='('+gst.length+'명)';
+}
+function resetForm(){edit=null;$('nm').value='';setKind('회원');[0,1,2].forEach(i=>$('p_'+i).value='');syncSel();$('ftitle').textContent='새 선수 등록';$('save').textContent='등록';$('cancel').hidden=true}
+function saveP(){
+  const name=$('nm').value.trim(),pos=[0,1,2].map(i=>$('p_'+i).value);
+  if(!name){notify('이름을 입력해 주세요');return}
+  if(S.roster.some(p=>p.id!==edit&&p.name.trim().toLowerCase()===name.toLowerCase())){notify('이미 등록된 선수입니다.');return}
+  if(pos.some(x=>!x)){notify('1·2·3지망을 모두 선택해 주세요');return}
+  const f=pos.filter(Boolean);if(new Set(f).size!=f.length){notify('같은 포지션을 중복 선택했어요');return}
+  
+  const d={name,pos,kind};
+  if(edit){Object.assign(S.roster.find(p=>p.id==edit),d)}
+  else{const id='p'+Date.now()+Math.floor(Math.random()*1000);S.roster.push(Object.assign({id},d));S.att[id]=true}
+  save();resetForm();render();
+}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function rk(p,pos){const i=p.pos.indexOf(pos);return i<0?4:i+1}
+function bestAssign(m){
+  let best={cost:1e9};const cur=[];
+  (function rec(i,used,c){
+    if(c>=best.cost)return;
+    if(i==4){best={cost:c,a:cur.slice()};return}
+    m.forEach((p,k)=>{if(used.has(k))return;used.add(k);cur[i]=p;rec(i+1,used,c+rk(p,POS[i]));used.delete(k)});
+    cur[i]=null;rec(i+1,used,c+100);
+  })(0,new Set(),0);
+  return best;
+}
+function split(){
+  const n=S.teams,att=S.roster.filter(p=>S.att[p.id]);
+  const isF=p=>S.fix[p.id]>=0&&S.fix[p.id]<n;
+  const fixed=att.filter(isF),free=att.filter(p=>!isF(p));
+  let bestT=null,bestC=1e9;
+  for(let it=0;it<300;it++){
+    const T=Array.from({length:n},()=>({m:[]}));
+    fixed.forEach(p=>T[S.fix[p.id]].m.push(p));
+    shuf(free).forEach(p=>{const w=shuf(T.map((t,i)=>i)).sort((a,b)=>T[a].m.length-T[b].m.length)[0];T[w].m.push(p)});
+    let c=0;T.forEach(t=>{t.r=bestAssign(t.m);c+=t.r.cost});
+    if(c<bestC){bestC=c;bestT=T}
+  }
+  S.result={teams:bestT.map(t=>({a:t.r.a.map(p=>p?p.id:null),m:t.m.map(p=>p.id)})),pinned:fixed.map(p=>p.id)};
+  save();renderRes();
+}
+function renderRes(){
+  const R=S.result;$('re').hidden=!R;
+  if(!R){$('res').innerHTML=admin?'':'<div class="empty">아직 나눠진 팀이 없어요</div>';return}
+  const by=Object.fromEntries(S.roster.map(p=>[p.id,p]));
+  $('res').innerHTML=R.teams.map((t,i)=>{
+    const a=t.a.map(id=>by[id]||null),ids=new Set(t.a.filter(Boolean)),bench=t.m.filter(id=>!ids.has(id)&&by[id]).map(id=>by[id]);
+    return `<div class="card team" style="--tc:var(${COL[i]})"><h3>${TN[i]}팀 <span>${t.m.filter(id=>by[id]).length}명</span></h3>`+POS.map((ps,k)=>{const p=a[k],r=p?rk(p,ps):0;return `<div class="pr"><b>${ps} :</b> ${p?esc(p.name)+(p.kind==='게스트'?' <span class="bd">게스트</span>':'')+((R.pinned||[]).includes(p.id)?' 📌':'')+` <i>${r<4?r+'지망':'지망 외'}</i>`:'<span class="empty">-</span>'}</div>`}).join('')+(bench.length?`<div class="pr"><b>후보 :</b> ${bench.map(p=>esc(p.name)).join(', ')}</div>`:'')+'</div>';
+  }).join('');
+}
+$('t0').onclick=()=>{S.tab=0;render()};
+$('t1').onclick=()=>{S.tab=1;render()};
+$('save').onclick=saveP;$('cancel').onclick=resetForm;
+$('all').onclick=()=>{S.roster.forEach(p=>S.att[p.id]=true);save();render()};
+$('none').onclick=()=>{S.att={};save();render()};
+$('tm').onclick=()=>{S.teams=Math.max(2,S.teams-1);for(const k in S.fix)if(S.fix[k]>=S.teams)S.fix[k]=-1;save();render()};
+$('tp').onclick=()=>{S.teams=Math.min(10,S.teams+1);save();render()};
+
+$('dno').onclick=()=>{pd=null;$('dlg').hidden=true};
+$('dyes').onclick=()=>{if(pd){S.roster=S.roster.filter(x=>x.id!=pd);delete S.att[pd];delete S.fix[pd];save();render()}pd=null;$('dlg').hidden=true};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))($('dno').hidden?$('dyes'):$('dno')).click()};
+$('re').onclick=()=>split();$('go').onclick=()=>{const n=S.roster.filter(p=>S.att[p.id]).length;if(n<S.teams){notify('참석자가 팀 수보다 적어요');return}split();$('res').scrollIntoView({behavior:'smooth'})};
+$('att').onchange=e=>{const t=e.target.dataset;if(t.a)S.att[t.a]=e.target.checked;if(t.f)S.fix[t.f]=+e.target.value;save();if(t.a)render()};
+$('roster').onclick=$('groster').onclick=e=>{const t=e.target.dataset;
+  if(t.d){const p=S.roster.find(x=>x.id==t.d);pd=t.d;$('dmsg').textContent=p.name+' 회원을 삭제하시겠습니까?';$('dno').hidden=false;$('dyes').textContent='삭제';$('dyes').className='del';$('dlg').hidden=false}
+  if(t.e){const p=S.roster.find(x=>x.id==t.e);edit=p.id;$('nm').value=p.name;setKind(p.kind||'회원');[0,1,2].forEach(i=>$('p_'+i).value=p.pos[i]||'');syncSel();$('ftitle').textContent='선수 수정';$('save').textContent='저장';$('cancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}};
+function notify(msg){pd=null;$('dmsg').textContent=msg;$('dno').hidden=true;$('dyes').textContent='확인';$('dyes').className='pri';$('dlg').hidden=false}
+function setKind(k){kind=k;$('k0').classList.toggle('on',k==='회원');$('k1').classList.toggle('on',k==='게스트')}
+function syncSel(){const v=[0,1,2].map(i=>$('p_'+i).value);[0,1,2].forEach(i=>[...$('p_'+i).options].forEach(o=>{o.disabled=!!o.value&&v.some((x,j)=>j!=i&&x===o.value)}))}
+$('k0').onclick=()=>setKind('회원');$('k1').onclick=()=>setKind('게스트');
+[0,1,2].forEach(i=>$('p_'+i).onchange=syncSel);initSel();render();init();
+</script>
+</body>
+</html>
