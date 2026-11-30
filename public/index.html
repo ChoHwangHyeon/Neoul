@@ -74,7 +74,13 @@ body:not(.adm) .ao{display:none!important}
 select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232f9be8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:38px}
 .pl select{padding-right:24px;background-position:right 6px center;background-size:12px}
 #att .pl select{padding-right:22px;max-width:74px}
-#res.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}#res.mv .card{margin:0;padding:12px}#res.mv .pr{font-size:14px}#res.mv .pr b{min-width:50px}#res.mv .dt,#res.mv .empty{grid-column:1/-1}
+
+#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#res .card{margin:0;padding:12px}
+#res .pr{font-size:14px}
+#res .pr b{min-width:50px}
+#res .dt,#res .empty{grid-column:1/-1}
+  
 .f .seg{width:max-content}.f .seg button{flex:0 0 auto;padding:5px 28px;font-size:13px}
 </style>
 </head>
