@@ -140,7 +140,7 @@ function logout(){admin=false;pw='';try{localStorage.removeItem('nuleul_pw')}cat
 async function init(){try{pw=localStorage.getItem('nuleul_pw')||''}catch(e){}if(pw&&await login(pw))admin=true;else pw='';await load();render();const poll=()=>{if(!admin&&!document.hidden)load()};setInterval(poll,15000);document.addEventListener('visibilitychange',poll)}
 $('lock').onclick=()=>{if(admin){logout();return}$('pw').value='';$('lg').hidden=false;$('pw').focus()};
 $('lno').onclick=()=>{$('lg').hidden=true};
-$('lyes').onclick=async()=>{const x=$('pw').value;if(!x)return;$('lg').hidden=true;if(await login(x)){admin=true;pw=x; try{localStorage.setItem('nuleul_pw',x)}catch(e){}await load();render()}else notify('비밀번호가 맞지 않아요')};
+$('lyes').onclick=async()=>{const x=$('pw').value;if(!x)return;$('lg').hidden=true;if(await login(x)){admin=true;pw=x; try{localStorage.setItem('nuleul_pw',x)}catch(e){}await load();render()}else notify('비밀번호가 틀렸습니다.')};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lyes').click()};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const posTxt=p=>p.pos.filter(Boolean).map((x,i)=>(i+1)+' '+x).join(' · ');
