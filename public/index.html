@@ -65,20 +65,23 @@ button.big{width:100%;padding:14px;font-size:17px}
 #att .pl select{padding:4px;font-size:12px;max-width:66px}
 #att .pl input[type=checkbox]{flex:0 0 auto;width:20px;height:20px}
 #att .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#att .n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#att .n small{display:block}
 #att .empty{grid-column:1/-1}
 .pr{padding:5px 0;font-size:16px}.pr b{display:inline-block;min-width:62px}.pr i{font-style:normal;font-size:11px;color:var(--mu)}
 .f label{font-size:13px;color:var(--mu)}
 .f select{width:100%}
 body:not(.adm) .ao{display:none!important}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232f9be8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:38px}
+.pl select{padding-right:24px;background-position:right 6px center;background-size:12px}
+#att .pl select{padding-right:22px;max-width:74px}
 .f .seg{width:max-content}.f .seg button{flex:0 0 auto;padding:5px 28px;font-size:13px}
 </style>
 </head>
 <body>
 <main>
 <h1>⚽ 너울</h1>
-<div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button id="lock" style="padding:6px 12px;font-size:13px">🔒 집행부 로그인</button></div>
-<div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 관리</button></div>
+<div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button id="lock" style="padding:6px 12px;font-size:13px">집행부 로그인</button></div>
+<div class="tabs"><button id="t0">팀 짜기</button><button id="t1">선수 등록</button></div>
 
 <section id="p0">
 <div class="card">
@@ -129,7 +132,7 @@ function logout(){admin=false;pw='';try{localStorage.removeItem('nuleul_pw')}cat
 async function init(){try{pw=localStorage.getItem('nuleul_pw')||''}catch(e){}if(pw&&await login(pw))admin=true;else pw='';await load();render();const poll=()=>{if(!admin&&!document.hidden)load()};setInterval(poll,15000);document.addEventListener('visibilitychange',poll)}
 $('lock').onclick=()=>{if(admin){logout();return}$('pw').value='';$('lg').hidden=false;$('pw').focus()};
 $('lno').onclick=()=>{$('lg').hidden=true};
-$('lyes').onclick=async()=>{const x=$('pw').value;if(!x)return;$('lg').hidden=true;if(await login(x)){admin=true;pw=x; try{localStorage.setItem('nuleul_pw',x)}catch(e){}await load();render()}else notify('비밀번호가 틀렸습니다.')};
+$('lyes').onclick=async()=>{const x=$('pw').value;if(!x)return;$('lg').hidden=true;if(await login(x)){admin=true;pw=x; try{localStorage.setItem('nuleul_pw',x)}catch(e){}await load();render()}else notify('비밀번호가 맞지 않아요')};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lyes').click()};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const posTxt=p=>p.pos.filter(Boolean).map((x,i)=>(i+1)+' '+x).join(' · ');
@@ -138,14 +141,14 @@ function render(){
   $('p0').hidden=S.tab!=0;$('p1').hidden=S.tab!=1;
   $('t0').classList.toggle('on',S.tab==0);$('t1').classList.toggle('on',S.tab==1);
   $('tc').textContent=S.teams;
-  document.body.classList.toggle('adm',admin);$('t1').textContent=admin?'선수 등록':'선수 명단';$('lock').textContent=admin?'집행부 로그아웃':'🔒 집행부 로그인';
+  document.body.classList.toggle('adm',admin);$('t1').textContent=admin?'선수 등록':'선수 명단';$('lock').textContent=admin?'집행부 로그아웃':'집행부 로그인';
   renderRes();
   const n=S.roster.filter(p=>S.att[p.id]).length;
   $('cnt').textContent='('+n+'/'+S.roster.length+'명)';
   const row=p=>{
     let o='<option value="-1">자동</option>';
     for(let t=0;t<S.teams;t++)o+=`<option value="${t}" ${S.fix[p.id]==t?'selected':''}>${TN[t]}팀</option>`;
-    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc((p.kind==='게스트'?p.pos:p.pos.slice(1)).join(' · '))}</small></div><select class="ao" data-f="${p.id}">${o}</select></div>`};
+    return `<div class="pl"><input type="checkbox" data-a="${p.id}" ${S.att[p.id]?'checked':''} ${admin?'':'disabled'}><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc(posTxt(p))}</small></div><select class="ao" data-f="${p.id}">${o}</select></div>`};
   $('att').innerHTML=S.roster.length?POS.concat(['기타','게스트']).map(ps=>{const g=S.roster.filter(p=>ps==='게스트'?p.kind==='게스트':p.kind!=='게스트'&&(ps==='기타'?!POS.includes(p.pos[0]):p.pos[0]===ps));if(!g.length)return '';const n=g.filter(p=>S.att[p.id]).length;return `<div class="grp"><div class="gh">${ps} <small>${n}/${g.length}</small></div><div class="gg">${g.map(row).join('')}</div></div>`}).join(''):'<div class="empty">등록된 선수가 없어요.<br>‘선수 등록’ 탭에서 먼저 추가해 주세요.</div>';
   $('rc').textContent='('+S.roster.filter(p=>p.kind!=='게스트').length+'명)';
   const rrow=p=>`<div class="pl"><div class="n"><b>${esc(p.name)}${p.kind==='게스트'?' <span class="bd">게스트</span>':''}</b><small>${esc(posTxt(p))}</small></div><button class="ao" data-e="${p.id}">수정</button><button class="del ao" data-d="${p.id}">삭제</button></div>`;
